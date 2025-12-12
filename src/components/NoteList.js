@@ -1,18 +1,17 @@
 import React from 'react';
-import './NoteList.css';
 import NoteItem from './NoteItem';
 
 const NoteList = ({ notes, selectedNote, onSelectNote, onDeleteNote }) => {
   return (
-    <div className="note-list p-3" style={{ overflowY: 'auto', flex: 1 }}>
+    <div className="p-3 overflow-y-auto flex-1">
       {notes.length === 0 ? (
-        <div className="empty-state text-center py-5">
-          <i className="bi bi-inbox display-4 text-muted mb-3 d-block"></i>
-          <p className="text-muted mb-1">노트가 없습니다</p>
-          <p className="text-muted small">새 노트를 작성해보세요!</p>
+        <div className="text-center py-12 px-4">
+          <i className="bi bi-inbox text-5xl text-gray-400 mb-3 block"></i>
+          <p className="text-gray-600 mb-1">노트가 없습니다</p>
+          <p className="text-gray-500 text-sm">새 노트를 작성해보세요!</p>
         </div>
       ) : (
-        <div className="note-list-content">
+        <div className="p-2">
           {notes.map(note => (
             <NoteItem
               key={note.id}
