@@ -29,24 +29,51 @@ const NoteItem = ({ note, isSelected, onSelect, onDelete }) => {
 
   return (
     <div 
-      className={`note-item ${isSelected ? 'selected' : ''}`}
+      className={`card mb-2 note-item ${isSelected ? 'border-primary shadow-sm' : ''}`}
       onClick={onSelect}
+      style={{ cursor: 'pointer', transition: 'all 0.2s ease' }}
+      onMouseEnter={(e) => {
+        if (!isSelected) {
+          e.currentTarget.style.transform = 'translateX(4px)';
+          e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+        }
+      }}
+      onMouseLeave={(e) => {
+        if (!isSelected) {
+          e.currentTarget.style.transform = 'translateX(0)';
+          e.currentTarget.style.boxShadow = '';
+        }
+      }}
     >
-      <div className="note-item-header">
-        <h3 className="note-item-title">{note.title || '제목 없음'}</h3>
-        <button
-          className="btn-delete-item"
-          onClick={(e) => {
-            e.stopPropagation();
-            onDelete();
-          }}
-          aria-label="노트 삭제"
-        >
-          ×
-        </button>
+      <div className="card-body p-3">
+        <div className="d-flex justify-content-between align-items-start mb-2">
+          <h6 className="card-title mb-0 fw-semibold text-truncate me-2" style={{ flex: 1 }}>
+            {note.title || '제목 없음'}
+          </h6>
+          <button
+            className="btn btn-sm btn-link text-danger p-0"
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete();
+            }}
+            aria-label="노트 삭제"
+            type="button"
+          >
+            <i className="bi bi-x-circle"></i>
+          </button>
+        </div>
+        <p className="card-text text-muted small mb-2" style={{ 
+          display: '-webkit-box',
+          WebkitLineClamp: 2,
+          WebkitBoxOrient: 'vertical',
+          overflow: 'hidden'
+        }}>
+          {preview || '내용 없음'}
+        </p>
+        <small className="text-muted">
+          <i className="bi bi-clock me-1"></i>{formatDate(note.updatedAt || note.createdAt)}
+        </small>
       </div>
-      <p className="note-item-preview">{preview || '내용 없음'}</p>
-      <span className="note-item-date">{formatDate(note.updatedAt || note.createdAt)}</span>
     </div>
   );
 };

@@ -85,53 +85,60 @@ function App() {
 
   return (
     <div className="app">
-      <header className="app-header">
-        <h1>📝 FluxNote</h1>
-        <p>반응형 메모 앱</p>
+      <header className="app-header bg-white shadow-sm border-bottom">
+        <div className="container-fluid">
+          <h1 className="display-5 fw-bold text-primary mb-2">
+            <i className="bi bi-journal-text me-2"></i>FluxNote
+          </h1>
+          <p className="text-muted mb-0">반응형 메모 앱</p>
+        </div>
       </header>
       
-      <div className="app-container">
-        <aside className="sidebar">
-          <div className="sidebar-header">
-            <SearchBar 
-              searchQuery={searchQuery} 
-              onSearchChange={setSearchQuery} 
-            />
-            <button 
-              className="btn btn-primary btn-new-note"
-              onClick={handleCreateNote}
-            >
-              + 새 노트
-            </button>
-          </div>
-          
-          <NoteList
-            notes={filteredNotes}
-            selectedNote={selectedNote}
-            onSelectNote={handleSelectNote}
-            onDeleteNote={handleDeleteNote}
-          />
-        </aside>
-
-        <main className="main-content">
-          {isEditing || selectedNote ? (
-            <NoteForm
-              note={selectedNote}
-              onSave={handleSaveNote}
-              onCancel={() => {
-                setIsEditing(false);
-                if (!selectedNote) {
-                  setSelectedNote(null);
-                }
-              }}
-            />
-          ) : (
-            <div className="welcome-message">
-              <h2>노트를 선택하거나 새로 작성하세요</h2>
-              <p>왼쪽에서 노트를 선택하거나 "새 노트" 버튼을 클릭하세요.</p>
+      <div className="app-container container-fluid py-4">
+        <div className="row g-3 h-100">
+          <aside className="col-lg-4 col-md-5 sidebar">
+            <div className="sidebar-header p-3 border-bottom">
+              <SearchBar 
+                searchQuery={searchQuery} 
+                onSearchChange={setSearchQuery} 
+              />
+              <button 
+                className="btn btn-primary w-100 mt-3 d-flex align-items-center justify-content-center"
+                onClick={handleCreateNote}
+              >
+                <i className="bi bi-plus-circle me-2"></i>새 노트
+              </button>
             </div>
-          )}
-        </main>
+            
+            <NoteList
+              notes={filteredNotes}
+              selectedNote={selectedNote}
+              onSelectNote={handleSelectNote}
+              onDeleteNote={handleDeleteNote}
+            />
+          </aside>
+
+          <main className="col-lg-8 col-md-7 main-content">
+            {isEditing || selectedNote ? (
+              <NoteForm
+                note={selectedNote}
+                onSave={handleSaveNote}
+                onCancel={() => {
+                  setIsEditing(false);
+                  if (!selectedNote) {
+                    setSelectedNote(null);
+                  }
+                }}
+              />
+            ) : (
+              <div className="welcome-message d-flex flex-column align-items-center justify-content-center h-100 text-center">
+                <i className="bi bi-journal-plus display-1 text-muted mb-4"></i>
+                <h2 className="text-primary mb-3">노트를 선택하거나 새로 작성하세요</h2>
+                <p className="text-muted fs-5">왼쪽에서 노트를 선택하거나 "새 노트" 버튼을 클릭하세요.</p>
+              </div>
+            )}
+          </main>
+        </div>
       </div>
     </div>
   );
