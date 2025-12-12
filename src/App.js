@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import './App.css';
 import NoteList from './components/NoteList';
 import NoteForm from './components/NoteForm';
 import SearchBar from './components/SearchBar';
@@ -84,29 +83,29 @@ function App() {
   });
 
   return (
-    <div className="app">
-      <header className="app-header bg-white shadow-sm border-bottom">
-        <div className="container-fluid">
-          <h1 className="display-5 fw-bold text-primary mb-2">
-            <i className="bi bi-journal-text me-2"></i>FluxNote
+    <div className="min-h-screen flex flex-col bg-gradient-app">
+      <header className="bg-white shadow-sm border-b border-gray-200 py-6">
+        <div className="container mx-auto px-4">
+          <h1 className="text-4xl font-bold text-primary mb-2">
+            <i className="bi bi-journal-text mr-2"></i>FluxNote
           </h1>
-          <p className="text-muted mb-0">반응형 메모 앱</p>
+          <p className="text-gray-600 mb-0">반응형 메모 앱</p>
         </div>
       </header>
       
-      <div className="app-container container-fluid py-4">
-        <div className="row g-3 h-100">
-          <aside className="col-lg-4 col-md-5 sidebar">
-            <div className="sidebar-header p-3 border-bottom">
+      <div className="container mx-auto px-4 py-4 flex-1">
+        <div className="grid grid-cols-1 lg:grid-cols-3 md:grid-cols-12 gap-4 h-full">
+          <aside className="lg:col-span-1 md:col-span-5 bg-white rounded-xl shadow-lg flex flex-col overflow-hidden h-[calc(100vh-200px)] min-h-[500px]">
+            <div className="p-3 border-b border-gray-200">
               <SearchBar 
                 searchQuery={searchQuery} 
                 onSearchChange={setSearchQuery} 
               />
               <button 
-                className="btn btn-primary w-100 mt-3 d-flex align-items-center justify-content-center"
+                className="w-full mt-3 flex items-center justify-center bg-gradient-primary hover:bg-gradient-primary-hover text-white font-medium py-2.5 px-4 rounded-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg shadow-md"
                 onClick={handleCreateNote}
               >
-                <i className="bi bi-plus-circle me-2"></i>새 노트
+                <i className="bi bi-plus-circle mr-2"></i>새 노트
               </button>
             </div>
             
@@ -118,7 +117,7 @@ function App() {
             />
           </aside>
 
-          <main className="col-lg-8 col-md-7 main-content">
+          <main className="lg:col-span-2 md:col-span-7 bg-white rounded-xl shadow-lg p-8 overflow-y-auto h-[calc(100vh-200px)] min-h-[500px]">
             {isEditing || selectedNote ? (
               <NoteForm
                 note={selectedNote}
@@ -131,10 +130,10 @@ function App() {
                 }}
               />
             ) : (
-              <div className="welcome-message d-flex flex-column align-items-center justify-content-center h-100 text-center">
-                <i className="bi bi-journal-plus display-1 text-muted mb-4"></i>
-                <h2 className="text-primary mb-3">노트를 선택하거나 새로 작성하세요</h2>
-                <p className="text-muted fs-5">왼쪽에서 노트를 선택하거나 "새 노트" 버튼을 클릭하세요.</p>
+              <div className="flex flex-col items-center justify-center h-full text-center min-h-[400px]">
+                <i className="bi bi-journal-plus text-6xl text-gray-400 mb-4"></i>
+                <h2 className="text-primary text-2xl mb-3 font-semibold">노트를 선택하거나 새로 작성하세요</h2>
+                <p className="text-gray-600 text-lg">왼쪽에서 노트를 선택하거나 "새 노트" 버튼을 클릭하세요.</p>
               </div>
             )}
           </main>
